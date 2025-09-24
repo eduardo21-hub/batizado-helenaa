@@ -1,0 +1,167 @@
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body, html {
+  font-family: 'Poppins', sans-serif;
+  height: 100%;
+  overflow: hidden; /* bloqueado até abrir a porta */
+  background-color: #000;
+}
+
+/* PORTA 3D */
+.porta-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  perspective: 1200px;
+  z-index: 9999;
+}
+
+.porta {
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.5s ease-in-out;
+  cursor: pointer;
+}
+
+.porta.esquerda { transform-origin: left center; }
+.porta.direita { transform-origin: right center; }
+
+.porta img {
+  position: absolute;
+  top: 0;
+  width: 200%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.porta.esquerda img { left: 0; }
+.porta.direita img { left: -100%; }
+
+.porta.esquerda.aberta { transform: rotateY(-90deg); }
+.porta.direita.aberta { transform: rotateY(90deg); }
+
+/* CONTEÚDO DO SITE */
+.conteudo-site {
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  padding: 30px;
+  text-align: center;
+  color: #444;
+}
+
+/* ESTILO DO CONVITE */
+.convite {
+  background-color: #fff;
+  border-radius: 25px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.convite h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
+  color: #d17f9a;
+  margin-bottom: 15px;
+}
+
+.subtitulo {
+  font-size: 18px;
+  color: #b65f7c;
+  margin-bottom: 20px;
+}
+
+.photo {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 20px auto;
+  border: 5px solid #f8bbd0;
+}
+
+.details, .texto {
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.confirme {
+  font-family: 'Great Vibes', cursive;
+  font-size: 24px;
+  color: #d17f9a;
+  margin: 20px 0;
+}
+
+/* FORMULÁRIO */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+input, select, button {
+  padding: 10px;
+  margin: 5px 0;
+  width: 80%;
+  border-radius: 10px;
+  border: 1px solid #d17f9a;
+  font-family: 'Poppins', sans-serif;
+}
+
+button {
+  background-color: #d17f9a;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #b65f7c;
+}
+
+/* MENSAGEM */
+#respostaMensagem {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #d17f9a;
+}
+
+/* CONFETE */
+#confete-container {
+  position: fixed;
+  pointer-events: none;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10000;
+  overflow: visible;
+}
+
+.confete {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: cair linear forwards;
+}
+
+@keyframes cair {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+  .convite { padding: 20px; max-width: 90%; }
+  .photo { width: 150px; height: 150px; }
+  .convite h1 { font-size: 28px; }
+}

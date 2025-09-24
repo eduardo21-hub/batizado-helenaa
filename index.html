@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Batizado da Helena</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- PORTA 3D -->
+  <div class="porta-container" id="porta">
+    <div class="porta esquerda"><img src="images/porta.jpg" alt="Porta Esquerda"></div>
+    <div class="porta direita"><img src="images/porta.jpg" alt="Porta Direita"></div>
+  </div>
+
+  <!-- CONTEÚDO DO SITE -->
+  <div class="conteudo-site" id="conteudo">
+    <div class="convite">
+      <h1>Batizado da Helena</h1>
+      <p class="subtitulo">Você é nosso convidado especial</p>
+
+      <div class="foto-container">
+        <img src="images/foto-helena.jpg" alt="Helena" class="photo">
+      </div>
+
+      <p class="details">Data: 12 de Outubro de 2025</p>
+      <p class="details">Local: Igreja Matriz - Centro</p>
+      <p class="texto">Após a cerimônia, venha celebrar conosco em um almoço especial!</p>
+
+      <h2 class="confirme">Confirme sua presença</h2>
+      <form id="form">
+        <input type="text" placeholder="Seu nome" required>
+        <select required>
+          <option value="">Confirma presença?</option>
+          <option value="sim">Sim</option>
+          <option value="nao">Não</option>
+        </select>
+        <button type="submit">Enviar</button>
+        <p id="respostaMensagem"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFETE -->
+  <div id="confete-container"></div>
+
+  <!-- JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>
